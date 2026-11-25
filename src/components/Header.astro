@@ -1,0 +1,174 @@
+---
+import { site } from "../data/site";
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const links = [
+  { href: "/schedule", label: "Schedule" },
+  { href: "/classes", label: "Classes" },
+  { href: "/teachers", label: "Teachers" },
+  { href: "/workshops", label: "Workshops" },
+  { href: "/new", label: "New here" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class:list={["site-header", { overlay }]}>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M4 18h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M8 22h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M8 18a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="links">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={path === l.href ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} aria-current={path === l.href ? "page" : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </nav>
+    <a class="btn btn-primary book" href={site.bookingUrl}>Book a class</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: var(--oat);
+  }
+  .site-header.overlay {
+    position: absolute;
+    inset: 0 0 auto 0;
+    background: transparent;
+    border-bottom-color: transparent;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-right: auto;
+  }
+  nav {
+    order: 2;
+  }
+  .book {
+    order: 3;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 15px;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 28px;
+  }
+  ul a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 16px;
+    padding-block: 4px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 160ms var(--ease);
+  }
+  ul a:hover,
+  ul a[aria-current="page"] {
+    border-bottom-color: var(--clay);
+    color: var(--ink);
+  }
+  .menu {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .bar {
+      gap: 12px;
+    }
+    .brand span {
+      font-size: 18px;
+    }
+    summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid rgba(47, 58, 46, 0.28);
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .links {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .menu[open] ul {
+      display: grid;
+      gap: 4px;
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 72px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .menu[open] ul a {
+      display: block;
+      padding: 10px 12px;
+    }
+  }
+  @media (max-width: 480px) {
+    .book {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,264 @@
+/* Colors and fonts. Change these to restyle the whole site. */
+:root {
+  --oat: #efe8dc;
+  --oat-deep: #e6ddcd;
+  --paper: #f8f4ec;
+  --ink: #2f3a2e;
+  --ink-soft: #4d5a49;
+  --muted: #6b7363;
+  --sage: #5d6b52;
+  --clay: #9a4f2c;
+  --clay-dark: #823f20;
+  --line: rgba(47, 58, 46, 0.12);
+  --font-display: "Marcellus", Georgia, serif;
+  --font-body: "Karla Variable", "Karla", system-ui, sans-serif;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wrap: 1160px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--oat);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(40px, 6.4vw, 72px);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+h3 {
+  font-size: 24px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--clay);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--clay-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(100% - 48px, var(--wrap));
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 20;
+}
+
+.skip:focus {
+  top: 16px;
+}
+
+.section {
+  padding-block: clamp(64px, 9vw, 112px);
+}
+
+.lede {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 36rem;
+}
+
+.kicker {
+  font-size: 15px;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 500;
+  font-size: 16px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    transform 120ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--clay);
+  color: #fffaf3;
+}
+
+.btn-primary:hover {
+  background: var(--clay-dark);
+  color: #fffaf3;
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(47, 58, 46, 0.28);
+}
+
+.btn-quiet:hover {
+  background: rgba(47, 58, 46, 0.06);
+  color: var(--ink);
+}
+
+.page-head {
+  padding-top: clamp(48px, 8vw, 96px);
+  padding-bottom: clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head p {
+  margin-top: 16px;
+}
+
+/* Forms */
+.cz-form {
+  display: grid;
+  gap: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.field small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fffdf9;
+  border: 1px solid rgba(47, 58, 46, 0.22);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-height: 48px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 1px;
+}
+
+.form-note {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--oat-deep);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-status {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

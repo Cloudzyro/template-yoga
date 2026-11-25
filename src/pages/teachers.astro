@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import { teachers, schedule } from "../data/site";
+const countFor = (name: string) => schedule.reduce((n, d) => n + d.classes.filter((c) => c.teacher === name).length, 0);
+---
+
+<Base title="Teachers" description="Meet the teachers at Saltmarsh Yoga House in Port Avery.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Teachers</h1>
+      <p class="lede">Four teachers, each with years in the room. You'll get to know them quickly; it's a small place.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid">
+      {
+        teachers.map((t) => (
+          <article class="teacher" id={t.slug}>
+            <svg viewBox="0 0 240 280" role="img" aria-label={`Illustrated placeholder portrait of ${t.name}`}>
+              <rect width="240" height="280" fill="#e6ddcd" />
+              <path d="M40 280 V120 a80 80 0 0 1 160 0 V280 Z" fill="#f3ece0" />
+              <circle cx="120" cy="118" r="26" fill={t.tone} />
+              <path d="M70 250 Q76 170 120 158 Q164 170 170 250 Z" fill={t.tone} />
+              <path d="M54 252 Q120 226 186 252 L186 262 L54 262 Z" fill={t.tone} opacity="0.75" />
+            </svg>
+            <div class="text">
+              <h2>{t.name}</h2>
+              <p class="role">{t.role}</p>
+              <p>{t.bio}</p>
+              <p class="meta">
+                {t.since} · {countFor(t.name)} classes a week
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px 64px;
+  }
+  .teacher {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .text {
+    display: grid;
+    gap: 8px;
+    color: var(--ink-soft);
+  }
+  h2 {
+    font-size: 28px;
+  }
+  .role {
+    color: var(--clay);
+  }
+  .meta {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .teacher {
+      grid-template-columns: 1fr;
+    }
+    svg {
+      max-width: 200px;
+    }
+  }
+</style>

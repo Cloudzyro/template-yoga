@@ -1,0 +1,246 @@
+---
+import Base from "../layouts/Base.astro";
+import Form from "../components/Form.astro";
+import { workshops, retreat, site } from "../data/site";
+---
+
+<Base title="Workshops and retreats" description="Upcoming workshops, a postnatal series and a spring retreat on Merrow Island with Saltmarsh Yoga House.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Workshops and retreats</h1>
+      <p class="lede">Longer sessions for going deeper into one thing, and a few days away together each spring.</p>
+    </div>
+  </header>
+
+  <section class="section ws-list">
+    <div class="wrap">
+      {
+        workshops.map((w) => (
+          <article class="ws" id={w.slug}>
+            <div class="when">
+              <p class="date">{w.date}</p>
+              <p class="muted">{w.time}</p>
+            </div>
+            <div class="body">
+              <p class="kind">
+                {w.kind} with {w.teacher}
+              </p>
+              <h2>{w.title}</h2>
+              <p>{w.summary}</p>
+              <p class="muted inc">Includes: {w.included.join(", ").toLowerCase()}</p>
+            </div>
+            <div class="buy">
+              <p class="price">{w.price}</p>
+              <a class="btn btn-quiet" href={site.bookingUrl} aria-label={`Book ${w.title}`}>
+                Book a place
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section retreat" id="retreat">
+    <div class="wrap r-grid">
+      <figure class="r-art">
+        <svg viewBox="0 0 560 420" role="img" aria-label="Illustration of a farmhouse on an island shore with a small sauna by the water">
+          <rect width="560" height="420" fill="#e9e1d2" />
+          <circle cx="430" cy="110" r="34" fill="#efc9a0" />
+          <path d="M0 250 C120 226 240 236 330 222 C420 210 500 230 560 220 V420 H0 Z" fill="#9aa184" />
+          <path d="M0 300 H560 V420 H0 Z" fill="#b7bca7" />
+          <path d="M0 296 C140 288 300 300 560 290 V304 H0 Z" fill="#8e9681" />
+          <rect x="150" y="170" width="120" height="74" fill="#f6efe3" />
+          <path d="M140 172 L210 122 L280 172 Z" fill="#7d4a32" />
+          <rect x="196" y="204" width="24" height="40" fill="#5d6b52" />
+          <rect x="164" y="186" width="20" height="18" fill="#c8cdb8" />
+          <rect x="236" y="186" width="20" height="18" fill="#c8cdb8" />
+          <rect x="370" y="262" width="54" height="32" fill="#7d6a52" />
+          <path d="M364 264 L397 246 L430 264 Z" fill="#5f5040" />
+          <rect x="424" y="290" width="70" height="4" fill="#7d6a52" />
+          <g stroke="#5d6b52" stroke-width="2" stroke-linecap="round">
+            <path d="M60 250 v-60" />
+            <path d="M60 210 l-16 -12 M60 220 l16 -12 M60 230 l-14 -10" />
+            <path d="M96 246 v-48" />
+            <path d="M96 216 l-12 -10 M96 226 l12 -10" />
+          </g>
+        </svg>
+      </figure>
+      <div class="r-text">
+        <p class="kicker">Retreat · {retreat.dates}</p>
+        <h2>{retreat.title}</h2>
+        <p class="place">{retreat.place}, with {retreat.teachers}</p>
+        <p>{retreat.summary}</p>
+        <div class="lists">
+          <div>
+            <h3>Included</h3>
+            <ul>
+              {retreat.included.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Not included</h3>
+            <ul>
+              {retreat.notIncluded.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p class="r-price">
+          <span>{retreat.price}</span>
+          <span class="muted">{retreat.priceNote} {retreat.spaces}.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section enquire">
+    <div class="wrap e-grid">
+      <div>
+        <h2>Ask about a place</h2>
+        <p class="lede">Questions about the retreat, a workshop or a private group session? Send a note and we'll reply within two days.</p>
+      </div>
+      <Form subject={`Workshop or retreat enquiry for ${site.name}`} button="Send enquiry" success="Thank you. We'll reply within two days.">
+        <div class="form-row">
+          <label class="field">Your name<input name="name" autocomplete="name" required /></label>
+          <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <label class="field">
+          About
+          <select name="about">
+            <option>{retreat.title} retreat</option>
+            {workshops.map((w) => <option>{w.title}</option>)}
+            <option>A private group session</option>
+          </select>
+        </label>
+        <label class="field">Your question<textarea name="message" rows="4" required></textarea></label>
+      </Form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ws-list {
+    padding-top: clamp(24px, 4vw, 48px);
+  }
+  .ws {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 180px;
+    gap: clamp(20px, 4vw, 48px);
+    padding-block: 32px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+  .date {
+    font-weight: 500;
+  }
+  .when .muted {
+    font-size: 15px;
+  }
+  .body {
+    display: grid;
+    gap: 8px;
+    color: var(--ink-soft);
+    max-width: 40rem;
+  }
+  .kind {
+    font-size: 15px;
+    color: var(--sage);
+  }
+  .body h2 {
+    font-size: 30px;
+  }
+  .inc {
+    font-size: 15px;
+  }
+  .buy {
+    display: grid;
+    gap: 12px;
+    justify-items: end;
+    align-content: start;
+    text-align: right;
+  }
+  .price {
+    font-family: var(--font-display);
+    font-size: 24px;
+  }
+  .retreat {
+    background: var(--paper);
+  }
+  .r-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .r-art {
+    margin: 0;
+  }
+  .r-art svg {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  .r-text {
+    display: grid;
+    gap: 16px;
+    color: var(--ink-soft);
+  }
+  .r-text .kicker {
+    margin: 0;
+  }
+  .place {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .lists {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+  .lists h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .lists ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .r-price {
+    display: grid;
+    gap: 4px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .r-price span:first-child {
+    font-family: var(--font-display);
+    font-size: 30px;
+    color: var(--clay);
+  }
+  .r-price .muted {
+    font-size: 15px;
+  }
+  .e-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(32px, 6vw, 80px);
+    align-items: start;
+  }
+  .e-grid .lede {
+    margin-top: 16px;
+  }
+  @media (max-width: 900px) {
+    .ws,
+    .r-grid,
+    .e-grid,
+    .lists {
+      grid-template-columns: 1fr;
+    }
+    .buy {
+      justify-items: start;
+      text-align: left;
+    }
+  }
+</style>

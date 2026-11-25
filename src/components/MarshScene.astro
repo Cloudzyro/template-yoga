@@ -1,0 +1,52 @@
+---
+// The hero scene: a salt marsh at dawn, drawn in SVG so it needs no photo.
+// Swap it for a wide photo of your own place if you have one.
+const reeds = Array.from({ length: 90 }, (_, i) => {
+  const x = (i * 1619) % 1600;
+  const h = 60 + ((i * 37) % 90);
+  const lean = ((i * 13) % 21) - 10;
+  return { x, h, lean, w: 1.6 + ((i * 7) % 3) * 0.5 };
+});
+---
+
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Painted illustration of a salt marsh at dawn: a low sun over still water, a far shore of trees and reeds in the foreground">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9e4d8"></stop>
+      <stop offset="0.55" stop-color="#f1e3cf"></stop>
+      <stop offset="1" stop-color="#f3d9bd"></stop>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8d6bf"></stop>
+      <stop offset="1" stop-color="#b9bba6"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"></rect>
+  <circle cx="1180" cy="590" r="58" fill="#f0c79c"></circle>
+  <path d="M0 600 C120 586 220 590 330 582 C460 572 560 590 700 584 C860 578 980 592 1120 586 C1280 580 1440 590 1600 584 L1600 624 L0 624 Z" fill="#8f9886"></path>
+  <path d="M0 608 C180 600 300 606 460 600 C640 594 760 610 940 604 C1120 598 1300 610 1600 602 L1600 630 L0 630 Z" fill="#7d8774"></path>
+  <rect y="628" width="1600" height="272" fill="url(#water)"></rect>
+  <rect x="1150" y="640" width="60" height="3" rx="1.5" fill="#f3d7b4"></rect>
+  <rect x="1130" y="656" width="100" height="3" rx="1.5" fill="#f0d2ad" opacity="0.8"></rect>
+  <rect x="1160" y="674" width="44" height="3" rx="1.5" fill="#efcfa8" opacity="0.7"></rect>
+  <rect x="1110" y="694" width="140" height="2" rx="1" fill="#ecccA5" opacity="0.5"></rect>
+  <path d="M0 760 C200 730 380 742 560 728 C720 716 820 744 980 736 C1160 728 1320 748 1600 730 L1600 900 L0 900 Z" fill="#9aa184"></path>
+  <path d="M0 812 C260 790 480 806 720 794 C940 784 1180 806 1600 790 L1600 900 L0 900 Z" fill="#6f7a5e"></path>
+  <g stroke="#55604a" stroke-linecap="round" fill="none">
+    {reeds.map((r) => <path d={`M${r.x} 900 Q${r.x + r.lean * 0.4} ${900 - r.h * 0.6} ${r.x + r.lean} ${900 - r.h}`} stroke-width={r.w}></path>)}
+  </g>
+  <g fill="#55604a">
+    {reeds.filter((_, i) => i % 6 === 0).map((r) => <ellipse cx={r.x + r.lean} cy={900 - r.h - 8} rx="3" ry="10"></ellipse>)}
+  </g>
+  <path d="M1290 430 q10 -6 20 0 q10 -6 20 0" stroke="#6b7363" stroke-width="2" fill="none" stroke-linecap="round"></path>
+  <path d="M1340 404 q7 -4 14 0 q7 -4 14 0" stroke="#6b7363" stroke-width="2" fill="none" stroke-linecap="round"></path>
+</svg>
+
+<style>
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>

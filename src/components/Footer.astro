@@ -1,0 +1,109 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <p class="name">{site.name}</p>
+      <p class="muted">{site.tagline}</p>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <p>
+        {site.address.street}<br />
+        {site.address.city}, {site.address.region}
+        {site.address.postal}
+      </p>
+      <p><a href={site.mapsUrl}>Open in maps</a></p>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <p><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a></p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <ul>
+        {
+          site.social.map((s) => (
+            <li>
+              <a href={s.url}>{s.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p class="muted">&copy; {year} {site.name}</p>
+    <p class="muted">Practice within your own limits and check with your doctor if you're unsure.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: #e7e2d6;
+    padding-top: 64px;
+    margin-top: 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: #b9b6a6;
+    margin-bottom: 12px;
+  }
+  p {
+    margin-bottom: 4px;
+  }
+  .muted {
+    color: #b9b6a6;
+  }
+  a {
+    color: #f1ece1;
+  }
+  a:hover {
+    color: #fff;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 48px;
+    padding-block: 24px;
+    font-size: 14px;
+  }
+  :focus-visible {
+    outline-color: #f1ece1;
+  }
+  @media (max-width: 800px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,207 @@
+---
+import Base from "../layouts/Base.astro";
+import SunGlyph from "../components/SunGlyph.astro";
+import { site, schedule } from "../data/site";
+import { formatTime, endTime } from "../lib/time";
+const slug = (d: string) => d.toLowerCase();
+---
+
+<Base title="Weekly schedule" description="The weekly class schedule at Saltmarsh Yoga House: times, levels, teachers and rooms, seven days a week.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Weekly schedule</h1>
+      <p class="lede">Every class, every day. Book ahead to hold a mat; walk-ins are welcome when there's space.</p>
+      <nav class="days" aria-label="Days of the week">
+        {schedule.map((d) => <a href={`#${slug(d.day)}`} data-day={d.day}>{d.day.slice(0, 3)}</a>)}
+      </nav>
+      <p class="legend muted">
+        <span><SunGlyph time="07:00" /> Morning</span>
+        <span><SunGlyph time="12:00" /> Midday</span>
+        <span><SunGlyph time="18:00" /> Evening</span>
+      </p>
+    </div>
+  </header>
+
+  <section class="section timetable">
+    <div class="wrap">
+      {
+        schedule.map((d) => (
+          <section class="day" id={slug(d.day)} aria-labelledby={`h-${slug(d.day)}`} data-day={d.day}>
+            <h2 id={`h-${slug(d.day)}`}>
+              {d.day}
+              <span class="today" hidden>
+                Today
+              </span>
+            </h2>
+            <ul>
+              {d.classes.map((c) => (
+                <li>
+                  <SunGlyph time={c.time} />
+                  <span class="time">
+                    {formatTime(c.time)}
+                    <span class="muted"> to {endTime(c.time, c.length)}</span>
+                  </span>
+                  <span class="what">
+                    <span class="type">{c.type}</span>
+                    {c.note && <span class="note">{c.note}</span>}
+                  </span>
+                  <span class="level">{c.level}</span>
+                  <span class="teacher">{c.teacher}</span>
+                  <span class="room muted">{c.room}</span>
+                  <a class="book" href={site.bookingUrl} aria-label={`Book ${c.type} on ${d.day} at ${formatTime(c.time)}`}>
+                    Book
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="muted foot">Schedule changes and substitutes are posted on the booking page. Classes with fewer than three bookings an hour before may be cancelled; we'll email you if so.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  document.querySelectorAll<HTMLElement>(`[data-day="${today}"]`).forEach((el) => {
+    el.classList.add("is-today");
+    el.querySelector<HTMLElement>(".today")?.removeAttribute("hidden");
+  });
+</script>
+
+<style>
+  .days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .days a {
+    min-width: 56px;
+    padding: 8px 12px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--paper);
+    transition: border-color 160ms var(--ease);
+  }
+  .days a:hover {
+    border-color: rgba(47, 58, 46, 0.3);
+  }
+  .days a.is-today {
+    border-color: var(--clay);
+    color: var(--clay);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .timetable {
+    padding-top: clamp(32px, 5vw, 56px);
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+  .day h2 {
+    font-size: 28px;
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .today {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--clay);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 18px 168px minmax(0, 1.5fr) 96px minmax(0, 1.2fr) 96px 56px;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  li:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+  li :global(svg) {
+    align-self: center;
+  }
+  .time {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .time .muted {
+    font-weight: 400;
+  }
+  .what {
+    display: grid;
+  }
+  .type {
+    font-weight: 500;
+  }
+  .note {
+    font-size: 14px;
+    color: var(--clay);
+  }
+  .level,
+  .room {
+    font-size: 15px;
+  }
+  .level {
+    color: var(--ink-soft);
+  }
+  .book {
+    justify-self: end;
+    font-weight: 500;
+  }
+  .foot {
+    margin-top: 32px;
+    font-size: 15px;
+    max-width: 44rem;
+  }
+  @media (max-width: 1000px) {
+    .day {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    li {
+      grid-template-columns: 18px 1fr auto;
+      gap: 4px 12px;
+    }
+    .what,
+    .level,
+    .teacher,
+    .room {
+      grid-column: 2;
+    }
+    .book {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -1,0 +1,405 @@
+---
+import Base from "../layouts/Base.astro";
+import MarshScene from "../components/MarshScene.astro";
+import SunGlyph from "../components/SunGlyph.astro";
+import { site, home, introOffer, classTypes, teachers, workshops, retreat, schedule } from "../data/site";
+import { formatTime } from "../lib/time";
+
+// This week's highlights: classes with a note, like "Best first class".
+const highlights = schedule.flatMap((d) => d.classes.filter((c) => c.note).map((c) => ({ ...c, day: d.day })));
+---
+
+<Base overlayHeader>
+  <section class="hero">
+    <MarshScene />
+    <div class="wrap hero-copy">
+      <h1>{home.heroTitle}</h1>
+      <p class="lede">{home.heroText}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={site.bookingUrl}>Book a class</a>
+        <a class="btn btn-quiet" href="/new">Three weeks for {introOffer.price}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section intro">
+    <div class="wrap intro-grid">
+      <div>
+        <h2>{home.introTitle}</h2>
+        <p class="lede">{home.introText}</p>
+      </div>
+      <div class="offer">
+        <p class="price">{introOffer.price}</p>
+        <p class="length">{introOffer.length}</p>
+        <p class="muted">{introOffer.summary}</p>
+        <a href="/new">What to expect at your first class</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section classes">
+    <div class="wrap">
+      <div class="head">
+        <h2>Classes</h2>
+        <a href="/classes">Class types and levels</a>
+      </div>
+      <ul class="types">
+        {
+          classTypes.map((c) => (
+            <li>
+              <a href={`/classes#${c.slug}`}>
+                <h3>{c.name}</h3>
+                <p>{c.summary}</p>
+                <p class="meta">
+                  {c.level} · {c.length}
+                </p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section week">
+    <div class="wrap week-grid">
+      <div>
+        <h2>This week</h2>
+        <p class="lede">{home.roomNote}</p>
+        <a class="btn btn-quiet" href="/schedule">Full schedule</a>
+      </div>
+      <ul class="highlights">
+        {
+          highlights.map((c) => (
+            <li>
+              <SunGlyph time={c.time} />
+              <span class="when">
+                {c.day} {formatTime(c.time)}
+              </span>
+              <span class="what">
+                {c.type}
+                <span class="muted"> with {c.teacher}</span>
+              </span>
+              <span class="note">{c.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <h2>Teachers</h2>
+        <a href="/teachers">Meet the teachers</a>
+      </div>
+      <ul class="teachers">
+        {
+          teachers.map((t) => (
+            <li>
+              <span class="initial" style={`background:${t.tone}`} aria-hidden="true">
+                {t.name[0]}
+              </span>
+              <div>
+                <p class="t-name">{t.name}</p>
+                <p class="muted">{t.role}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section gather">
+    <div class="wrap gather-grid">
+      <div class="retreat">
+        <p class="kicker">Retreat · {retreat.dates}</p>
+        <h2>{retreat.title}</h2>
+        <p>{retreat.summary}</p>
+        <a class="btn btn-primary" href="/workshops#retreat">Retreat details</a>
+      </div>
+      <div>
+        <h3 class="sub">Coming workshops</h3>
+        <ul class="ws">
+          {
+            workshops.map((w) => (
+              <li>
+                <a href={`/workshops#${w.slug}`}>{w.title}</a>
+                <span class="muted">
+                  {w.date} · {w.price}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit">
+    <div class="wrap visit-grid">
+      <h2>Find us</h2>
+      <address>
+        {site.address.street}<br />
+        {site.address.city}, {site.address.region} {site.address.postal}
+      </address>
+      <p class="muted">{site.parking}</p>
+      <a href={site.mapsUrl}>Open in maps</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100svh, 820px);
+    display: flex;
+    overflow: hidden;
+    background: #efe6d8;
+  }
+  .hero-copy {
+    position: relative;
+    padding-top: clamp(128px, 18vh, 184px);
+    padding-bottom: 280px;
+  }
+  .hero-copy h1 {
+    max-width: 11ch;
+  }
+  .hero-copy .lede {
+    margin-top: 20px;
+    color: #3f4a3c;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .hero .btn-quiet {
+    background: rgba(248, 244, 236, 0.6);
+  }
+  .intro {
+    background: var(--paper);
+  }
+  .intro-grid,
+  .week-grid,
+  .gather-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .intro .lede,
+  .week .lede {
+    margin-top: 16px;
+  }
+  .offer {
+    display: grid;
+    gap: 8px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--oat);
+  }
+  .price {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 1;
+    color: var(--clay);
+  }
+  .length {
+    font-size: 19px;
+    font-weight: 500;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .types {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .types li {
+    border-bottom: 1px solid var(--line);
+  }
+  .types li:not(:nth-child(3n)) {
+    border-right: 1px solid var(--line);
+  }
+  .types a {
+    display: grid;
+    gap: 8px;
+    padding: 24px 24px 28px;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 160ms var(--ease);
+  }
+  .types a:hover {
+    background: rgba(248, 244, 236, 0.7);
+  }
+  .types p {
+    color: var(--ink-soft);
+  }
+  .types .meta {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .week {
+    background: var(--paper);
+  }
+  .week .btn {
+    margin-top: 28px;
+  }
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .highlights li {
+    display: grid;
+    grid-template-columns: 18px 128px 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .highlights li :global(svg) {
+    align-self: center;
+  }
+  .when {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .note {
+    font-size: 14px;
+    color: var(--clay);
+  }
+  .teachers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .teachers li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .initial {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fffaf3;
+    font-family: var(--font-display);
+    font-size: 20px;
+  }
+  .t-name {
+    font-weight: 500;
+  }
+  .teachers .muted {
+    font-size: 14px;
+  }
+  .gather {
+    background: var(--paper);
+  }
+  .retreat {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .retreat p:not(.kicker) {
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+  .retreat .kicker {
+    margin: 0;
+  }
+  .sub {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+  .ws {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ws li {
+    display: grid;
+    gap: 4px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ws .muted {
+    font-size: 15px;
+  }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.4fr auto;
+    gap: 24px;
+    align-items: baseline;
+  }
+  .visit h2 {
+    font-size: 32px;
+  }
+  address {
+    font-style: normal;
+  }
+  @media (max-width: 900px) {
+    .intro-grid,
+    .week-grid,
+    .gather-grid,
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+    .types {
+      grid-template-columns: 1fr 1fr;
+    }
+    .types li:not(:nth-child(3n)) {
+      border-right: 0;
+    }
+    .types li:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+    .teachers {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-copy {
+      padding-top: 112px;
+      padding-bottom: 240px;
+    }
+    .types {
+      grid-template-columns: 1fr;
+    }
+    .types li:nth-child(odd) {
+      border-right: 0;
+    }
+    .teachers {
+      grid-template-columns: 1fr;
+    }
+    .highlights li {
+      grid-template-columns: 18px 1fr;
+    }
+    .highlights .what,
+    .highlights .note {
+      grid-column: 2;
+    }
+  }
+</style>

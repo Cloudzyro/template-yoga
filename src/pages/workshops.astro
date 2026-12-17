@@ -4,7 +4,7 @@ import Form from "../components/Form.astro";
 import { workshops, retreat, site } from "../data/site";
 ---
 
-<Base title="Workshops and retreats" description="Upcoming workshops, a postnatal series and a spring retreat on Merrow Island with Saltmarsh Yoga House.">
+<Base title="Workshops and retreats" description="Upcoming workshops, a postnatal series and a spring retreat on the Suffolk coast with Reedbank Yoga House.">
   <header class="page-head">
     <div class="wrap">
       <h1>Workshops and retreats</h1>
@@ -99,7 +99,7 @@ import { workshops, retreat, site } from "../data/site";
         <h2>Ask about a place</h2>
         <p class="lede">Questions about the retreat, a workshop or a private group session? Send a note and we'll reply within two days.</p>
       </div>
-      <Form subject={`Workshop or retreat inquiry for ${site.name}`} button="Send inquiry" success="Thank you. We'll reply within two days.">
+      <Form subject={`Workshop or retreat enquiry for ${site.name}`} button="Send enquiry" success="Thank you. We'll reply within two days.">
         <div class="form-row">
           <label class="field">Your name<input name="name" autocomplete="name" required /></label>
           <label class="field">Email<input name="email" type="email" autocomplete="email" required /></label>

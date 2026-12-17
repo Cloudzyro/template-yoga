@@ -6,7 +6,7 @@ import { formatTime, endTime } from "../lib/time";
 const slug = (d: string) => d.toLowerCase();
 ---
 
-<Base title="Weekly schedule" description="The weekly class schedule at Saltmarsh Yoga House: times, levels, teachers and rooms, seven days a week.">
+<Base title="Weekly schedule" description="The weekly class schedule at Reedbank Yoga House: times, levels, teachers and rooms, seven days a week.">
   <header class="page-head">
     <div class="wrap">
       <h1>Weekly schedule</h1>
@@ -63,7 +63,7 @@ const slug = (d: string) => d.toLowerCase();
 </Base>
 
 <script>
-  const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
+  const today = new Date().toLocaleDateString("en-GB", { weekday: "long" });
   document.querySelectorAll<HTMLElement>(`[data-day="${today}"]`).forEach((el) => {
     el.classList.add("is-today");
     el.querySelector<HTMLElement>(".today")?.removeAttribute("hidden");

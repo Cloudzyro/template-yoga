@@ -11,7 +11,7 @@ Slop level: light. Built against the signs from the start; the audit found one c
 
 ## Direction
 
-- Product: the site of a small yoga studio by the harbor, so people can find a class, see who teaches it and try the intro offer
+- Product: the site of a small yoga studio by the Thames estuary, so people can find a class, see who teaches it and try the intro offer
 - Character: unhurried, salt-aired, gently practical
 - World: a salt marsh at dawn, oat linen, reeds, clay mugs after class
 - Moments: the painted marsh scene filling the hero, with the headline on the calm sky; the weekly schedule set like a printed timetable
